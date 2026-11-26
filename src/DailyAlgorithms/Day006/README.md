@@ -33,6 +33,8 @@ Day006MergeIntervals.Merge([]);              // []
 ## 測試
 本題提供 32 組資料驅動案例及 7 個額外測試（共 **39 個 xUnit 測試案例**），包括 50,000 個分離區間及 350 組隨機案例。
 
+2026-11-26 使用者實作最新複查：**39/39 既有測試全部通過**，只比較最後一筆已合併區間後，總時間 **O(n log n)**、額外空間 **O(n)**，已達效能目標。仍有排序前取值及排序後第一筆漏驗證的缺口；最新 6 個補充直接呼叫案例中，1 個符合例外契約、5 個仍不符。可重現短案例與提示請見 [Day006Review_2026-11-26.md](../../../mentor/Day006Review_2026-11-26.md)。
+
 ```powershell
 dotnet test .\CSharpDailyAlgorithms.sln --filter "FullyQualifiedName~Day006" --nologo
 ```
@@ -45,6 +47,8 @@ dotnet test .\CSharpDailyAlgorithms.sln --filter "FullyQualifiedName~Day006" --n
 - **xUnit 單元測試**：[Day006MergeIntervalsTests.cs](../../../tests/DailyAlgorithms.Tests/Day006MergeIntervalsTests.cs)
 - **參考解答（請完成後再看）**：[Day006MergeIntervalsReference.cs](../../../mentor/Day006MergeIntervalsReference.cs)
 - **解題檢討**：[Day006Review.md](../../../mentor/Day006Review.md)
+- **本次實作檢查（僅提示）**：[Day006Review_2026-11-26.md](../../../mentor/Day006Review_2026-11-26.md)
+- **前次實作檢查**：[Day006Review_2026-11-25.md](../../../mentor/Day006Review_2026-11-25.md)
 - **進度與測試紀錄**：[PROGRESS.md](../../../PROGRESS.md)
 
 在 **Repository 根目錄** 執行本題測試：
