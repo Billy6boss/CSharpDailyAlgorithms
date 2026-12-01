@@ -27,4 +27,45 @@ dotnet test .\CSharpDailyAlgorithms.sln --filter "FullyQualifiedName~Day009"
 | 2026-10-13 | [Day 006：Merge Intervals（合併區間）](src/DailyAlgorithms/Day006/README.md) | Sorting + Greedy |
 | 2026-10-14 | [Day 007：Number of Islands（島嶼數量）](src/DailyAlgorithms/Day007/README.md) | BFS / DFS |
 | 2026-10-15（待合併） | [Day 008：LRU Cache（最近最少使用快取）— PR #4](https://github.com/Billy6boss/CSharpDailyAlgorithms/pull/4) | Hash Table + Doubly Linked List |
+| 2026-10-14 | [Day 007：Number of Islands（島嶼數量）](src/DailyAlgorithms/Day007/README.md) | Graph Traversal（BFS / DFS） |
+| 2026-10-15（10/28 補發） | [Day 008：LRU Cache（最近最少使用快取）](src/DailyAlgorithms/Day008/README.md) | Hash Table + Doubly Linked List |
 | 2026-11-03 | [Day 009：Sliding Window Maximum（滑動視窗最大值）](src/DailyAlgorithms/Day009/README.md) | Monotonic Deque |
+
+## 每日資料夾規範
+
+```text
+src/DailyAlgorithms/
+  DailyAlgorithms.csproj
+  Day001/
+    README.md                 # 本日題目與範例
+    Day001TwoSum.cs           # 實作（保留你的答案）
+  Day002/
+    README.md
+    Day002ValidParentheses.cs
+  ...
+  Day006/
+    README.md
+    Day006MergeIntervals.cs
+  Day007/
+    README.md
+    Day007NumberOfIslands.cs
+  Day008/
+    README.md
+    Day008LruCache.cs
+tests/DailyAlgorithms.Tests/
+  Day001TwoSumTests.cs         # 單元測試由獨立 xUnit 專案管理
+  ...
+mentor/                        # 參考解答與檢討，並未編入 Solution
+PROGRESS.md                    # 學習進度和實際測試紀錄
+```
+
+每新增一題，都以 `src/DailyAlgorithms/DayNNN/` 建立新的 `README.md` 與 `DayNNN題目.cs`；測試檔放在 `tests/DailyAlgorithms.Tests/`，參考解答放在 `mentor/`。每題 README 應有 **題目敘述、輸入／輸出、範例、限制與邊界條件、學習目標、測試指令、相關檔案連結**。
+
+## 解題與 Code Review
+
+1. 點選上方題目索引，閱讀當日 `README.md`，再實作 C# TODO。
+2. 執行對應 Day 的 `dotnet test`；先求正確，再分析時間／空間複雜度。
+3. 完成後將答案 Commit／Push，再做 100 分制程式碼評價（正確性 40、效能 30、可讀性 20、測試 10）。
+4. 每日新題目應另開分支與 PR；**不得覆寫既有答案**。參考解答留在 `mentor/`，請完成後再看。
+
+詳見 [PROGRESS.md](PROGRESS.md) 的測試紀錄。
