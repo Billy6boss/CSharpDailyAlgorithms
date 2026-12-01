@@ -1,22 +1,23 @@
 # C# 每日演算法練習
 
-使用 **.NET 8 / C# 12 / xUnit** 的可累積題庫。每一天都有專屬資料夾，**題目程式與 `README.md` 放在一起**；根目錄 README 只提供專案入口與索引，不再堆疊每天的完整題目。
+使用 **.NET 8 / C# 12 / xUnit** 累積每日 C# 演算法題庫。每一天的題目完整敘述放在其專屬 `src/DailyAlgorithms/DayNNN/README.md`，學生程式保留 TODO；參考答案放在不參與編譯的 `mentor/`。
 
-## 快速開始
+## 使用方式
 
-在 Windows 11／JetBrains Rider 開啟 `CSharpDailyAlgorithms.sln`，確認已安裝 .NET 8 SDK。
+在 Windows／JetBrains Rider 開啟 `CSharpDailyAlgorithms.sln`，需安裝 .NET 8 SDK。
 
 ```powershell
 git pull --ff-only origin master
 dotnet restore .\CSharpDailyAlgorithms.sln
 dotnet test .\CSharpDailyAlgorithms.sln
+dotnet test .\CSharpDailyAlgorithms.sln --filter "FullyQualifiedName~Day009"
 ```
 
-你可以在 Rider 內直接開啟對應的題目與測試。**尚未完成的 TODO 會造成測試失敗**；不代表原本已解完的題目失效。
+新題的 TODO 會造成預期中的測試失敗，並不代表舊題答案失效。請先實作、測試，再查看 mentor 的參考答案。進度與真實測試狀態詳見 [PROGRESS.md](PROGRESS.md)。每日新題透過 PR 供審核，不直接覆寫既有作答。
 
-## 題目索引
+## 每日題目索引
 
-| 日期 | 題目 | 學習重點 |
+| 日期（台灣） | 題目 README | 學習主題 |
 | --- | --- | --- |
 | 2026-10-09 | [Day 001：Two Sum（兩數之和）](src/DailyAlgorithms/Day001/README.md) | Hash Table |
 | 2026-10-10 | [Day 002：Valid Parentheses（有效括號）](src/DailyAlgorithms/Day002/README.md) | Stack |
@@ -24,8 +25,11 @@ dotnet test .\CSharpDailyAlgorithms.sln
 | 2026-10-12 | [Day 004：Longest Unique Substring（最長不重複子字串）](src/DailyAlgorithms/Day004/README.md) | Sliding Window |
 | 2026-10-12 | [Day 005：Maximum Subarray（最大連續子陣列和）](src/DailyAlgorithms/Day005/README.md) | Dynamic Programming |
 | 2026-10-13 | [Day 006：Merge Intervals（合併區間）](src/DailyAlgorithms/Day006/README.md) | Sorting + Greedy |
+| 2026-10-14 | [Day 007：Number of Islands（島嶼數量）](src/DailyAlgorithms/Day007/README.md) | BFS / DFS |
+| 2026-10-15（待合併） | [Day 008：LRU Cache（最近最少使用快取）— PR #4](https://github.com/Billy6boss/CSharpDailyAlgorithms/pull/4) | Hash Table + Doubly Linked List |
 | 2026-10-14 | [Day 007：Number of Islands（島嶼數量）](src/DailyAlgorithms/Day007/README.md) | Graph Traversal（BFS / DFS） |
 | 2026-10-15（10/28 補發） | [Day 008：LRU Cache（最近最少使用快取）](src/DailyAlgorithms/Day008/README.md) | Hash Table + Doubly Linked List |
+| 2026-11-03 | [Day 009：Sliding Window Maximum（滑動視窗最大值）](src/DailyAlgorithms/Day009/README.md) | Monotonic Deque |
 
 ## 每日資料夾規範
 
