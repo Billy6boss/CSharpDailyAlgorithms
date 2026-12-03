@@ -10,6 +10,7 @@
 | 2026-10-13 | 006 | [Merge Intervals（合併區間）](src/DailyAlgorithms/Day006/README.md) | 已達效能目標（輸入驗證待修正） | 39/39 通過；補充直接呼叫仍有 5 個案例未符例外契約（2026-11-26 本機實測） | 待輸入驗證修正後評分；詳見 mentor/Day006Review_2026-11-26.md（僅提示） |
 | 2026-10-14 | 007 | [Number of Islands（島嶼數量）](src/DailyAlgorithms/Day007/README.md) | 已實作（已達目標） | 52/52 通過（2026-12-03 本機實測） | 100/100；詳見 mentor/Day007Review_2026-12-03.md |
 | 2026-10-15（2026-10-28 補發） | 008 | [LRU Cache（最近最少使用快取）](src/DailyAlgorithms/Day008/README.md) | 待作答（TODO） | 尚未執行 xUnit：此執行環境缺少 .NET SDK | 完成後評分 |
+| 2026-11-03 | 009 | [Sliding Window Maximum（滑動視窗最大值）](src/DailyAlgorithms/Day009/README.md) | 待作答（TODO） | 本次未執行 `dotnet test`：環境沒有 .NET SDK，無法驗證測試通過；TODO 的合法輸入預期失敗 | 完成後評分 |
 
 > 將新題目放在 `src/DailyAlgorithms/DayNNN/`，同一資料夾建立 `README.md` 與 `DayNNN題目.cs`；於 `tests/DailyAlgorithms.Tests/` 新增單元測試。根目錄 README 僅保留索引。
 
