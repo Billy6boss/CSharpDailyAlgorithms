@@ -60,7 +60,17 @@ Day007NumberOfIslands.CountIslands([]); // 0
 
 ## 測試方式
 
-本題附 **32 組資料驅動測試 + 8 個額外測試，共 40 個 xUnit 測試案例**。涵蓋輸入驗證、對角線、不可變性、大型地圖，以及 **400 組固定種子隨機測試**（以 Union-Find 獨立比對）。
+本題目前附 **44 組資料驅動測試 + 8 個額外測試，共 52 個 xUnit 測試案例**。涵蓋輸入驗證、對角線、不可變性、大型地圖，以及 **400 組固定種子隨機測試**（以 Union-Find 獨立比對）。
+
+2026-11-27 新增 12 組 `LateConnections_ReturnCorrectCount` 固定案例，涵蓋同一列稍後接回、後續列橋接、多塊陸地分階段匯合，以及獨立島嶼、重複接合、斜角及海水隔離的對照。失敗訊息會顯示情境名稱、地圖、預期數量與實際數量。
+
+2026-12-03 使用者實作最新複查：**52/52 測試全部通過**，包含 120,000 格連續陸地。已使用 Dequeue 與明確的座標邊界判斷，並完成可讀性整理；時間 **O(rows × cols)**、額外空間 **O(rows × cols)**，已達題目目標，評價 **100/100**。分析與修正紀錄請見 [Day007Review_2026-12-03.md](../../../mentor/Day007Review_2026-12-03.md)。
+
+只執行這 12 組案例：
+
+```powershell
+dotnet test .\CSharpDailyAlgorithms.sln --filter "FullyQualifiedName~Day007NumberOfIslandsTests.LateConnections_ReturnCorrectCount" --nologo
+```
 
 於 **Repository 根目錄** 執行：
 
@@ -72,8 +82,9 @@ dotnet test .\CSharpDailyAlgorithms.sln --filter "FullyQualifiedName~Day007" --n
 
 ## 本日檔案
 
-- [題目程式 Day007NumberOfIslands.cs](./Day007NumberOfIslands.cs) — 請在 TODO 實作。
+- [題目程式 Day007NumberOfIslands.cs](./Day007NumberOfIslands.cs)。
 - [單元測試 Day007NumberOfIslandsTests.cs](../../../tests/DailyAlgorithms.Tests/Day007NumberOfIslandsTests.cs)。
 - [參考解答 Day007NumberOfIslandsReference.cs](../../../mentor/Day007NumberOfIslandsReference.cs) — 解完再看。
 - [檢討 Day007Review.md](../../../mentor/Day007Review.md)。
+- [本次實作檢查（僅提示）Day007Review_2026-12-03.md](../../../mentor/Day007Review_2026-12-03.md)。
 - [學習進度 PROGRESS.md](../../../PROGRESS.md)。

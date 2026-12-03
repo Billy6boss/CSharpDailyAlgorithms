@@ -51,6 +51,32 @@ public sealed class Day007NumberOfIslandsTests
         Assert.Equal(expected, Day007NumberOfIslands.CountIslands(grid));
     }
 
+    public static IEnumerable<object[]> LateConnectionExamples()
+    {
+        yield return new object[] { "下一列橋接兩塊陸地", new[] { "101", "111" }, 1 };
+        yield return new object[] { "同一列稍後才接回上方島嶼", new[] { "01", "11" }, 1 };
+        yield return new object[] { "經過多列後才出現橋接", new[] { "10001", "10001", "11111" }, 1 };
+        yield return new object[] { "一次接通三塊陸地", new[] { "10101", "11111" }, 1 };
+        yield return new object[] { "分階段接通三塊陸地", new[] { "10101", "11101", "00111" }, 1 };
+        yield return new object[] { "兩組橋接彼此仍然分離", new[] { "1010101", "1110111" }, 2 };
+        yield return new object[] { "橋接後仍保留獨立小島", new[] { "10101", "11100" }, 2 };
+        yield return new object[] { "兩條彎曲支線最後匯合", new[] { "10001", "11011", "01110" }, 1 };
+        yield return new object[] { "同一座島的路徑再次接合", new[] { "111", "101", "111" }, 1 };
+        yield return new object[] { "從左側接回上方島嶼", new[] { "10", "11" }, 1 };
+        yield return new object[] { "斜角接觸不算橋接", new[] { "10101", "01010", "10101" }, 8 };
+        yield return new object[] { "整列海水隔開前後島嶼", new[] { "101", "000", "111" }, 3 };
+    }
+
+    [Theory]
+    [MemberData(nameof(LateConnectionExamples))]
+    public void LateConnections_ReturnCorrectCount(string scenario, string[] rows, int expected)
+    {
+        var actual = Day007NumberOfIslands.CountIslands(Grid(rows));
+
+        Assert.True(expected == actual,
+            $"{scenario} | Grid: [{string.Join(", ", rows)}] | Expected: {expected}, Actual: {actual}");
+    }
+
     [Fact]
     public void NullGrid_ThrowsArgumentNullException()
     {
